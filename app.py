@@ -1,5 +1,4 @@
 
-
 import json
 import os
 import re
@@ -25,10 +24,7 @@ load_dotenv(BASE / ".env")
 
 KEY = os.getenv("GEMINI_API_KEY", "").strip()
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-EMBED_MODEL = os.getenv(
-    "EMBEDDING_MODEL",
-    "gemini-embedding-001"
-)
+EMBED_MODEL = os.getenv("EMBEDDING_MODEL", "gemini-embedding-001")
 
 client = (
     genai.Client(api_key=KEY)
@@ -94,16 +90,11 @@ app = FastAPI(
     version="1.0"
 )
 
-FRONTEND_URL = os.getenv(
-    "FRONTEND_URL",
-    "https://YOUR-FRONTEND-DOMAIN.vercel.app"
-).strip().rstrip("/")
-
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://192.168.100.11:5173",
-    FRONTEND_URL
+    "https://nexa-cart-frontend-2viw.vercel.app"
 ]
 
 app.add_middleware(
