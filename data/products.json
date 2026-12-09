@@ -1,0 +1,50 @@
+[
+  {
+    "id": "P001",
+    "name": "Everyday Backpack",
+    "category": "Accessories",
+    "price": 2499,
+    "stock": 12,
+    "description": "A lightweight everyday backpack with a laptop sleeve."
+  },
+  {
+    "id": "P002",
+    "name": "Classic Analog Watch",
+    "category": "Accessories",
+    "price": 3299,
+    "stock": 7,
+    "description": "A simple analog watch for daily wear."
+  },
+  {
+    "id": "P003",
+    "name": "Wireless Headphones",
+    "category": "Electronics",
+    "price": 4599,
+    "stock": 5,
+    "description": "Comfortable wireless headphones for music and calls."
+  },
+  {
+    "id": "P004",
+    "name": "Ceramic Coffee Mug",
+    "category": "Home",
+    "price": 899,
+    "stock": 20,
+    "description": "A reusable ceramic mug for tea and coffee."
+  },
+  {
+    "id": "P005",
+    "name": "Desk Organizer",
+    "category": "Home",
+    "price": 1199,
+    "stock": 0,
+    "description": "A compact organizer for a tidy workspace."
+  },
+  {
+    "id": "P006",
+    "name": "Cotton Tote Bag",
+    "category": "Accessories",
+    "price": 699,
+    "stock": 16,
+    "description": "A reusable cotton tote bag for everyday use."
+  }
+]
