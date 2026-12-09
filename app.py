@@ -1,4 +1,5 @@
 
+
 import json
 import os
 import re
@@ -93,16 +94,21 @@ app = FastAPI(
     version="1.0"
 )
 
-# Allow the frontend development addresses.
-# Add your frontend IP here if it changes.
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "https://YOUR-FRONTEND-DOMAIN.vercel.app"
+).strip().rstrip("/")
+
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://192.168.100.11:5173",
+    FRONTEND_URL
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://192.168.100.11:5173"
-    ],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -247,7 +253,6 @@ def retrieve(question):
         except Exception as error:
             print("Embedding error:", error)
 
-    # Keyword-based fallback
     terms = set(
         re.findall(r"[a-z0-9]+", question.lower())
     )
@@ -389,7 +394,6 @@ def chat(body: ChatBody):
 
     question = body.message.strip()
 
-    # Restrict unrelated questions
     if not in_scope(question):
         return {
             "reply": (
@@ -402,7 +406,6 @@ def chat(body: ChatBody):
             "tool_used": []
         }
 
-    # Handle greetings without calling Gemini
     if question.lower() in {
         "hi",
         "hello",
@@ -421,14 +424,12 @@ def chat(body: ChatBody):
             "tool_used": []
         }
 
-    # Check Gemini API configuration
     if not client:
         raise HTTPException(
             status_code=503,
-            detail="Gemini API key is missing. Add it to backend/.env and restart the backend."
+            detail="Gemini API key is missing. Configure GEMINI_API_KEY in Vercel Environment Variables."
         )
 
-    # Retrieve relevant knowledge
     context = retrieve(question)
 
     instructions = f"""
@@ -513,3 +514,4 @@ KNOWLEDGE BASE CONTEXT:
             status_code=502,
             detail=f"Gemini request failed: {str(error)[:250]}"
         )
+
